@@ -1,0 +1,10 @@
+import { Line, LineChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import PageHeader from '../components/common/PageHeader.jsx';
+import KpiCard from '../components/common/KpiCard.jsx';
+import DataTable from '../components/common/DataTable.jsx';
+import Badge from '../components/common/Badge.jsx';
+import { activityTrend, sensorEvents } from '../data/mockData.js';
+export default function SensorDashboard(){return <section className="page"><PageHeader eyebrow="IoT ingestion" title="IoT Sensor Dashboard" description="Monitor simulated sensor ingestion from animal wearables, RFID readers, barn gateways, body temperature devices, and rumination sensors." actions={<><button className="btn primary">Create Alert Rule</button><button className="btn">Export Sensor Logs</button></>} />
+<div className="grid kpis"><KpiCard label="Active Sensors" value="342" delta="14 offline"/><KpiCard label="Data Events Today" value="184,920" delta="+12k last hour"/><KpiCard label="Average Battery" value="76%" delta="5 low battery"/><KpiCard label="Gateway Uptime" value="99.2%" delta="Healthy"/></div>
+<div className="grid two-col" style={{marginTop:18}}><div className="card"><div className="card-title"><h3>Temperature Trend</h3><Badge tone="blue">Live mock stream</Badge></div><ResponsiveContainer width="100%" height={260}><LineChart data={activityTrend}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0"/><XAxis dataKey="day"/><YAxis/><Tooltip/><Line dataKey="temp" stroke="#ef4444" strokeWidth={3}/><Line dataKey="activity" stroke="#16a34a" strokeWidth={3}/></LineChart></ResponsiveContainer></div><div className="card"><div className="card-title"><h3>Sensor Stream</h3></div><DataTable columns={[{key:'time',label:'Time'},{key:'device',label:'Device'},{key:'animal',label:'Animal'},{key:'type',label:'Sensor Type'},{key:'reading',label:'Reading'},{key:'status',label:'Status'}]} rows={sensorEvents} renderCell={(r,k)=> k==='status'?<Badge>{r[k]}</Badge>:<span className={k==='reading'?'mono':''}>{r[k]}</span>} /></div></div>
+</section>}
