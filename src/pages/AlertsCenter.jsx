@@ -1,0 +1,7 @@
+import PageHeader from '../components/common/PageHeader.jsx';
+import DataTable from '../components/common/DataTable.jsx';
+import Badge from '../components/common/Badge.jsx';
+import { alerts } from '../data/mockData.js';
+export default function AlertsCenter(){return <section className="page"><PageHeader eyebrow="Action center" title="Alerts Center" description="Centralize heat detection, pregnancy reminders, health anomalies, RFID issues, and device downtime alerts." actions={<><button className="btn primary">Assign Selected</button><button className="btn">Resolve Alerts</button></>} />
+<div className="grid three-col" style={{marginBottom:18}}><div className="card alert-card critical"><h3>Critical Health</h3><p>4 high-priority health issues require immediate review.</p></div><div className="card alert-card"><h3>Reproduction</h3><p>18 heat events and 7 missed cycle alerts need action.</p></div><div className="card alert-card"><h3>Device Health</h3><p>14 devices are offline or have low battery.</p></div></div>
+<div className="card"><DataTable columns={[{key:'title',label:'Alert'},{key:'target',label:'Animal/Device'},{key:'category',label:'Category'},{key:'severity',label:'Severity'},{key:'status',label:'Status'},{key:'time',label:'Time'},{key:'insight',label:'AI Insight'}]} rows={alerts} renderCell={(r,k)=> k==='severity'||k==='status'?<Badge>{r[k]}</Badge>:r[k]} /></div></section>}
