@@ -1,0 +1,8 @@
+import PageHeader from '../components/common/PageHeader.jsx';
+import DataTable from '../components/common/DataTable.jsx';
+import Badge from '../components/common/Badge.jsx';
+import { reproductionCycles } from '../data/mockData.js';
+export default function ReproductionTracker(){return <section className="page"><PageHeader eyebrow="Cycle management" title="Reproduction Cycle Tracker" description="Manage every animal through open, heat detected, inseminated, pregnancy check due, pregnant, dry-off, and calving stages." actions={<><button className="btn primary">Add Heat Event</button><button className="btn">Pregnancy Check</button></>} />
+<div className="card" style={{marginBottom:18}}><div className="card-title"><h3>Cycle Stage Timeline</h3></div><div className="tabs"><span className="tab active">Open</span><span className="tab active">Heat Detected</span><span className="tab">Inseminated</span><span className="tab">Preg Check Due</span><span className="tab">Pregnant</span><span className="tab">Dry-Off</span><span className="tab">Calving Due</span><span className="tab">Calved</span></div></div>
+<div className="toolbar"><select className="input"><option>All Cycle Stages</option></select><select className="input"><option>All Groups</option></select><input className="input" placeholder="Date range"/></div>
+<div className="card"><DataTable columns={[{key:'animal',label:'Animal'},{key:'rfid',label:'RFID'},{key:'stage',label:'Cycle Stage'},{key:'lastHeat',label:'Last Heat'},{key:'lastAI',label:'Last AI'},{key:'pregCheck',label:'Preg Check'},{key:'expectedCalving',label:'Expected Calving'}]} rows={reproductionCycles} renderCell={(r,k)=> k==='stage'?<Badge>{r[k]}</Badge>:r[k]} /></div></section>}
