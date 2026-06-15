@@ -39,11 +39,6 @@ Commercial dairy and breeding farms run on data that is usually scattered across
 ---
 
 ## Demo
-
-| Resource | Link |
-| -------- | ---- |
-| Live Demo | _Add deployment URL here_ |
-| GitHub Repository | _Add repository URL here_ |
 | Loom Video Walkthrough | https://www.loom.com/share/d66d7f1c512449f6860a488ede4866e5 |
 
 ---
